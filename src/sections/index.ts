@@ -1,0 +1,9 @@
+export { AchievementsSection } from "./achievements-section";
+export { BlogSection } from "./blog-section";
+export { ContactSection } from "./contact-section";
+export { EducationSection } from "./education-section";
+export { ExperienceSection } from "./experience-section";
+export { FooterSection } from "./footer-section";
+export { HeroSection } from "./hero-section";
+export { ProjectsSection } from "./projects-section";
+export { SkillsSection } from "./skills-section";
