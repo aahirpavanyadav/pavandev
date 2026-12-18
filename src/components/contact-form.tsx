@@ -5,10 +5,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Send } from "lucide-react";
+import { CheckCircle2, Loader2, Send } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import { ConsentCheckbox } from "@/components/compliance/consent-checkbox";
 import { FormPrivacyDisclosure } from "@/components/compliance/form-privacy-disclosure";
+import { MagneticButton } from "@/components/motion";
 import { TurnstileWidget } from "@/components/turnstile-widget";
+import { MOTION_EASE, MOTION_TIMING } from "@/lib/motion";
 import { Button, Input, Label, Textarea } from "@/components/ui";
 import {
   contactSchema,
@@ -319,33 +322,46 @@ export function ContactForm() {
         {...register("consentAccepted")}
       />
 
-      {status && (
-        <div
-          role={status.type === "error" ? "alert" : "status"}
-          className={`flex items-start gap-2 rounded-md border px-3 py-2.5 text-sm ${
-            status.type === "success"
-              ? "border-success/30 bg-surface-subtle text-foreground"
-              : "border-destructive/40 bg-surface-subtle text-destructive"
-          }`}
-        >
-          {status.type === "success" && (
-            <CheckCircle2
-              className="mt-0.5 h-4 w-4 shrink-0 text-success"
-              aria-hidden="true"
-            />
-          )}
-          <span>{status.message}</span>
-        </div>
-      )}
+      <AnimatePresence mode="wait">
+        {status && (
+          <motion.div
+            key={status.type + status.message}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: MOTION_TIMING.fast, ease: MOTION_EASE }}
+            role={status.type === "error" ? "alert" : "status"}
+            className={`flex items-start gap-2 rounded-md border px-3 py-2.5 text-sm ${
+              status.type === "success"
+                ? "border-success/30 bg-surface-subtle text-foreground"
+                : "border-destructive/40 bg-surface-subtle text-destructive"
+            }`}
+          >
+            {status.type === "success" && (
+              <CheckCircle2
+                className="mt-0.5 h-4 w-4 shrink-0 text-success"
+                aria-hidden="true"
+              />
+            )}
+            <span>{status.message}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <div className="pt-1">
-        <Button
-          type="submit"
-          disabled={isSubmitting || !turnstileToken || !TURNSTILE_SITE_KEY}
-        >
-          <Send className="h-4 w-4" aria-hidden="true" />
-          {isSubmitting ? "Sending..." : "Send Message"}
-        </Button>
+        <MagneticButton>
+          <Button
+            type="submit"
+            disabled={isSubmitting || !turnstileToken || !TURNSTILE_SITE_KEY}
+          >
+            {isSubmitting ? (
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <Send className="h-4 w-4" aria-hidden="true" />
+            )}
+            {isSubmitting ? "Sending..." : "Send Message"}
+          </Button>
+        </MagneticButton>
       </div>
     </form>
   );

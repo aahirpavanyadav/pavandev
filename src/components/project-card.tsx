@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, FolderGit2 } from "lucide-react";
+import { AnimatedCard } from "@/components/motion";
 import {
   Badge,
   ButtonLink,
@@ -44,10 +45,11 @@ export function ProjectCard({
   const githubUrl = safeExternalUrl(project.githubUrl);
 
   return (
-    <Card
-      interactive
-      className="group flex flex-col justify-between overflow-hidden p-0"
-    >
+    <AnimatedCard>
+      <Card
+        interactive
+        className="group flex h-full flex-col justify-between overflow-hidden p-0"
+      >
       <div>
         {showThumbnail && (
           <div className="relative aspect-video w-full overflow-hidden border-b border-border bg-surface-subtle">
@@ -57,7 +59,7 @@ export function ProjectCard({
                 alt={project.thumbnail.alt || `${project.title} preview`}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
               />
             ) : (
               <div className="flex h-full w-full flex-col items-center justify-center gap-2 px-4 text-center">
@@ -143,6 +145,7 @@ export function ProjectCard({
           )}
         </CardFooter>
       )}
-    </Card>
+      </Card>
+    </AnimatedCard>
   );
 }

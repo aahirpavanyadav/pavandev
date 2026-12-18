@@ -1,4 +1,10 @@
 import {
+  ScrollReveal,
+  ScrollTimeline,
+  ScrollTimelineItem,
+  SlideReveal,
+} from "@/components/motion";
+import {
   Card,
   CardDescription,
   CardHeader,
@@ -22,39 +28,45 @@ export function EducationSection({ items }: EducationSectionProps) {
   return (
     <Section id="education" spacing="md" bordered>
       <Container className="space-y-8">
-        <div className="space-y-1.5">
-          <Eyebrow>Academics</Eyebrow>
-          <Heading as="h2">Education</Heading>
-        </div>
+        <SlideReveal>
+          <div className="space-y-1.5">
+            <Eyebrow>Academics</Eyebrow>
+            <Heading as="h2">Education</Heading>
+          </div>
+        </SlideReveal>
 
         {items.length === 0 ? (
           <Text variant="muted">No education entries added yet.</Text>
         ) : (
-          <div className="space-y-4">
-            {items.map((item) => (
-              <Card key={item._id}>
-                <CardHeader>
-                  <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
-                    <CardTitle>{item.institution}</CardTitle>
-                    {item.period && (
-                      <span className="font-mono text-xs text-foreground-subtle">
-                        {item.period}
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-sm font-medium text-foreground-muted">
-                    {item.degree}
-                    {item.location ? ` · ${item.location}` : ""}
-                  </p>
-                  {item.details && (
-                    <CardDescription className="pt-1">
-                      {item.details}
-                    </CardDescription>
-                  )}
-                </CardHeader>
-              </Card>
+          <ScrollTimeline>
+            {items.map((item, idx) => (
+              <ScrollTimelineItem key={item._id}>
+                <ScrollReveal delay={idx * 0.05}>
+                  <Card>
+                    <CardHeader>
+                      <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+                        <CardTitle>{item.institution}</CardTitle>
+                        {item.period && (
+                          <span className="font-mono text-xs text-foreground-subtle">
+                            {item.period}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-sm font-medium text-foreground-muted">
+                        {item.degree}
+                        {item.location ? ` · ${item.location}` : ""}
+                      </p>
+                      {item.details && (
+                        <CardDescription className="pt-1">
+                          {item.details}
+                        </CardDescription>
+                      )}
+                    </CardHeader>
+                  </Card>
+                </ScrollReveal>
+              </ScrollTimelineItem>
             ))}
-          </div>
+          </ScrollTimeline>
         )}
       </Container>
     </Section>

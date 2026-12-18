@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
+import { StaggerContainer, StaggerItem } from "@/components/motion";
 import { ProjectCard } from "@/components/project-card";
 import { Button, Input, Text } from "@/components/ui";
 import { cn } from "@/lib/utils";
@@ -158,11 +159,17 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <StaggerContainer
+          key={`${selectedCategory}-${sortBy}-${searchQuery}`}
+          inView={false}
+          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+        >
           {filteredProjects.map((project) => (
-            <ProjectCard key={project._id} project={project} />
+            <StaggerItem key={project._id}>
+              <ProjectCard project={project} />
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       )}
     </div>
   );

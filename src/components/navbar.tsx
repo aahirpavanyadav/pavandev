@@ -4,7 +4,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LogOut, Menu, User, X } from "lucide-react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+} from "motion/react";
 import { Button, ButtonLink, Container, ThemeToggle } from "@/components/ui";
+import { MOTION_EASE, MOTION_SPRING, MOTION_TIMING } from "@/lib/motion";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
@@ -35,9 +42,18 @@ export function Navbar({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [authReady, setAuthReady] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const pathname = usePathname();
   const router = useRouter();
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const nextScrolled = latest > 16;
+    if (nextScrolled !== scrolled) {
+      setScrolled(nextScrolled);
+    }
+  });
 
   useEffect(() => {
     const supabase = createClient();
@@ -81,7 +97,14 @@ export function Navbar({
   const registerHref = `/register?next=${returnTo}`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-xs">
+    <header
+      className={cn(
+        "sticky top-0 z-40 transition-all duration-300",
+        scrolled
+          ? "border-b border-border/80 bg-surface/80 shadow-xs backdrop-blur-md"
+          : "border-b border-border bg-surface/95 backdrop-blur-xs",
+      )}
+    >
       <Container>
         <nav
           aria-label="Primary navigation"
@@ -108,11 +131,19 @@ export function Navbar({
                       href={item.href}
                       aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "text-sm font-medium transition-colors hover:text-foreground",
+                        "relative py-1.5 text-sm font-medium transition-colors hover:text-foreground",
                         isActive ? "text-foreground" : "text-foreground-muted",
                       )}
                     >
                       {item.label}
+                      {isActive && (
+                        <motion.span
+                          layoutId="navbar-active-indicator"
+                          transition={MOTION_SPRING}
+                          aria-hidden="true"
+                          className="absolute inset-x-0 -bottom-[1px] h-[2px] rounded-full bg-accent"
+                        />
+                      )}
                     </Link>
                   </li>
                 );
@@ -168,14 +199,17 @@ export function Navbar({
           </div>
         </nav>
 
-        <div
-          id="mobile-navigation"
-          className={cn(
-            "border-t border-border py-3 md:hidden",
-            mobileMenuOpen ? "block" : "hidden",
-          )}
-        >
-          <ul className="flex flex-col gap-1">
+        <AnimatePresence initial={false}>
+          {mobileMenuOpen && (
+            <motion.div
+              id="mobile-navigation"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: MOTION_TIMING.fast, ease: MOTION_EASE }}
+              className="overflow-hidden border-t border-border md:hidden"
+            >
+              <ul className="flex flex-col gap-1 py-3">
             {items.map((item) => {
               const isActive =
                 item.href !== "/" &&
@@ -244,8 +278,10 @@ export function Navbar({
                   </ButtonLink>
                 </li>
               ))}
-          </ul>
-        </div>
+              </ul>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </Container>
     </header>
   );

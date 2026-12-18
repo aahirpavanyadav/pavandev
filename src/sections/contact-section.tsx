@@ -1,5 +1,6 @@
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
+import { MagneticButton, ScrollReveal, SlideReveal } from "@/components/motion";
 import {
   ButtonLink,
   Card,
@@ -28,13 +29,15 @@ export function ContactSection({ profile }: ContactSectionProps) {
   return (
     <Section id="contact" spacing="md" bordered>
       <Container className="space-y-8">
-        <div className="space-y-1.5">
-          <Eyebrow>Connect</Eyebrow>
-          <Heading as="h2">Contact</Heading>
-        </div>
+        <SlideReveal>
+          <div className="space-y-1.5">
+            <Eyebrow>Connect</Eyebrow>
+            <Heading as="h2">Contact</Heading>
+          </div>
+        </SlideReveal>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-5">
-          <div className="space-y-6 lg:col-span-2">
+          <ScrollReveal className="space-y-6 lg:col-span-2">
             <Text variant="muted">
               Have a project idea, collaboration, or question? Send a message
               using the form or reach out directly.
@@ -65,32 +68,38 @@ export function ContactSection({ profile }: ContactSectionProps) {
 
             <div className="flex flex-wrap items-center gap-3">
               {githubUrl && (
-                <ButtonLink href={githubUrl} variant="outline" size="sm" external>
-                  <GitHubIcon className="h-4 w-4" />
-                  GitHub
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </ButtonLink>
+                <MagneticButton>
+                  <ButtonLink href={githubUrl} variant="outline" size="sm" external>
+                    <GitHubIcon className="h-4 w-4" />
+                    GitHub
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </ButtonLink>
+                </MagneticButton>
               )}
               {linkedinUrl && (
-                <ButtonLink
-                  href={linkedinUrl}
-                  variant="outline"
-                  size="sm"
-                  external
-                >
-                  <LinkedInIcon className="h-4 w-4" />
-                  LinkedIn
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </ButtonLink>
+                <MagneticButton>
+                  <ButtonLink
+                    href={linkedinUrl}
+                    variant="outline"
+                    size="sm"
+                    external
+                  >
+                    <LinkedInIcon className="h-4 w-4" />
+                    LinkedIn
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </ButtonLink>
+                </MagneticButton>
               )}
             </div>
-          </div>
+          </ScrollReveal>
 
-          <Card className="lg:col-span-3">
-            <CardContent className="mt-0">
-              <ContactForm />
-            </CardContent>
-          </Card>
+          <ScrollReveal delay={0.08} className="lg:col-span-3">
+            <Card>
+              <CardContent className="mt-0">
+                <ContactForm />
+              </CardContent>
+            </Card>
+          </ScrollReveal>
         </div>
       </Container>
     </Section>

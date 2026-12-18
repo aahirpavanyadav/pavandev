@@ -1,5 +1,6 @@
+import { SlideReveal } from "@/components/motion";
+import { SkillsInteractiveGrid } from "@/components/skills-interactive-grid";
 import {
-  Badge,
   Container,
   Eyebrow,
   Heading,
@@ -30,33 +31,17 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
   return (
     <Section id="skills" spacing="md" bordered>
       <Container className="space-y-8">
-        <div className="space-y-1.5">
-          <Eyebrow>Capabilities</Eyebrow>
-          <Heading as="h2">Skills</Heading>
-        </div>
+        <SlideReveal>
+          <div className="space-y-1.5">
+            <Eyebrow>Capabilities</Eyebrow>
+            <Heading as="h2">Skills</Heading>
+          </div>
+        </SlideReveal>
 
         {categories.length === 0 ? (
           <Text variant="muted">No skills added yet.</Text>
         ) : (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            {categories.map(([category, items]) => (
-              <div
-                key={category}
-                className="space-y-3 rounded-md border border-border bg-surface p-5"
-              >
-                <p className="font-mono text-xs font-medium uppercase tracking-wider text-foreground-subtle">
-                  {category}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {items.map((skill) => (
-                    <Badge key={skill._id} variant="accent">
-                      {skill.name}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
+          <SkillsInteractiveGrid categories={categories} />
         )}
       </Container>
     </Section>
