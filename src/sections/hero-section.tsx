@@ -8,7 +8,6 @@ import {
 import {
   FadeIn,
   MagneticButton,
-  SpotlightEffect,
   TextReveal,
 } from "@/components/motion";
 import {
@@ -40,7 +39,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
   const resumeUrl = safeExternalUrl(profile.resumeUrl);
 
   return (
-    <SpotlightEffect className="relative">
+    <div className="relative overflow-hidden">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 -top-24 h-72 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,color-mix(in_srgb,var(--accent)_11%,transparent),transparent_75%)]"
@@ -145,6 +144,6 @@ export function HeroSection({ profile }: HeroSectionProps) {
           </FadeIn>
         </Container>
       </Section>
-    </SpotlightEffect>
+    </div>
   );
 }
